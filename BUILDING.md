@@ -104,7 +104,7 @@ that user's ReShade predates 6.1 and needs updating.
 ## How it works
 
 - **Frame cap** - in the `reshade::addon_event::present` callback we measure time since the last
-  present and, when a cap is set, block until one `1/cap` second interval has elapsed: sleep until ~1 ms before
+  present and, when a cap is set, block until one `1/cap` second interval has elapsed: sleep until ~0.5 ms before
   the target, then busy-wait the remainder for frame-accurate pacing (a plain `Sleep` stutters due
   to Windows timer granularity). `timeBeginPeriod(1)`/`timeEndPeriod(1)` tighten sleep granularity
   at load/unload.
